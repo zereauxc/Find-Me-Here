@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find Me Here — Hiram Carey Visuals</title>
+<meta name="claude:search" content="Pop-up photoshoot drop page for Hiram Carey Visuals in Nassau, Bahamas. Shows a live countdown, a location clue that sharpens as time runs out, a code word, and a button to claim a free mini-shoot through WhatsApp. Dark obsidian and gold design. Also known as a scavenger hunt or flash giveaway page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#111111;--card:#1a1a1a;--line:#2e2e2e;--text:#f2efe9;--muted:#a39d92;--gold:#c9a96e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;font-size:15px;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:28px 20px 48px;text-align:center}
+.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:11px;text-transform:uppercase;font-weight:600}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:44px;line-height:1.05;margin:8px 0 8px}
+.lead{color:var(--muted);margin:0 0 24px}
+.status{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 14px;border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+.status.closed{border-color:#6d6a63;color:#8b877e}
+.clock{display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.clock div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 0;width:84px}
+.clock b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.clock small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;text-align:left}
+.card h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--gold);font-size:22px;margin:0 0 6px}
+.card p{margin:0}
+.clue{filter:blur(8px);transition:filter 1s;user-select:none;font-weight:500}
+.hint{font-size:12px;color:var(--muted);margin-top:8px!important}
+.code{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;letter-spacing:.14em;color:var(--text);text-align:center}
+.f{margin-bottom:12px;text-align:left}
+.f span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:12px;font:inherit;font-size:16px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button{width:100%;background:var(--gold);color:#111;border:0;border-radius:8px;padding:16px;font:inherit;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;cursor:pointer}
+button:disabled{background:#3a3832;color:#8b877e;cursor:not-allowed}
+.err{color:#e08a7a;font-size:13px;min-height:18px;margin:0 0 8px}
+.fine{color:var(--muted);font-size:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Hiram Carey Visuals · Nassau</div>
+  <h1>Find Me Here</h1>
+  <p class="lead" id="prize"></p>
+  <div class="status" id="status">Loading</div>
+
+  <div class="clock" id="clock" aria-live="off">
+    <div><b id="h">--</b><small>Hrs</small></div>
+    <div><b id="m">--</b><small>Min</small></div>
+    <div><b id="s">--</b><small>Sec</small></div>
+  </div>
+
+  <div id="live">
+    <div class="card">
+      <h2>The area</h2>
+      <p id="area"></p>
+    </div>
+    <div class="card">
+      <h2>The clue</h2>
+      <p class="clue" id="clue"></p>
+      <p class="hint">It gets sharper as the clock runs down.</p>
+    </div>
+    <div class="card">
+      <h2>The code word</h2>
+      <p class="code" id="code"></p>
+      <p class="hint" style="text-align:center">Say it when you find me.</p>
+    </div>
+
+    <div class="card" id="claimCard">
+      <h2>Claim the spot</h2>
+      <div class="f"><span>Your name</span><input type="text" id="name" autocomplete="name"></div>
+      <div class="f"><span>Arriving in</span>
+        <select id="eta"><option>5 minutes</option><option>10 minutes</option><option>15 minutes</option><option>20+ minutes</option></select></div>
+      <p class="err" id="err" role="alert"></p>
+      <button type="button" id="claim">Claim on WhatsApp</button>
+      <p class="fine">First message in my WhatsApp wins. If the spot is taken, this page will say so.</p>
+    </div>
+  </div>
+  <p class="lead" id="msg" style="display:none"></p>
+</main>
+
+<script>
+/* ---- Hiram: edit this block for each drop (or ask Claude to) ---- */
+var WA_NUMBER = "";                     // e.g. "12425551234"
+var DROP = {
+  start: "",                            // e.g. "2026-12-13T16:00:00-05:00"
+  end:   "",                            // e.g. "2026-12-13T17:30:00-05:00"
+  prize: "First to find me gets a free 15-minute mini-shoot.",
+  area:  "Downtown Nassau",
+  clue:  "Look for the gold door facing the water.",
+  code:  "GOLDEN",
+  claimed: false                        // set true once someone has the spot
+};
+/* ------------------------------------------------------------------ */
+
+var demo = location.hash === "#demo";
+var start = DROP.start ? new Date(DROP.start).getTime() : 0;
+var end = DROP.end ? new Date(DROP.end).getTime() : 0;
+if (demo) { start = Date.now(); end = start + 60*60*1000; }
+
+function $(id){return document.getElementById(id);}
+$('prize').textContent = DROP.prize;
+$('area').textContent = DROP.area;
+$('clue').textContent = DROP.clue;
+$('code').textContent = DROP.code;
+
+function pad(n){return (n<10?"0":"")+n;}
+function setMode(label, closed, text){
+  var st=$('status'); st.textContent=label; st.className='status'+(closed?' closed':'');
+  $('live').style.display = text ? 'none' : 'block';
+  $('msg').style.display = text ? 'block' : 'none';
+  if (text) $('msg').textContent = text;
+}
+function tick(){
+  var now = Date.now();
+  if (!end || !start) {
+    setMode('No active drop', true, 'No drop right now. Watch the WhatsApp channel for the next one.');
+    $('h').textContent=$('m').textContent=$('s').textContent='--';
+    return;
+  }
+  if (now < start) {
+    var w = Math.max(0, start-now);
+    show(w); setMode('Starts soon', true, 'This drop hasn\u2019t started yet. Come back when the countdown hits zero.');
+    return;
+  }
+  var left = end - now;
+  if (left <= 0) { show(0); setMode('Ended', true, 'This drop has ended. Watch the channel for the next one.'); return; }
+  show(left);
+  var progress = (now-start)/(end-start);
+  $('clue').style.filter = 'blur(' + (Math.max(0,1-progress)*9).toFixed(1) + 'px)';
+  if (DROP.claimed) {
+    setMode('Spot claimed', true);
+    $('claim').disabled = true; $('claim').textContent = 'Spot claimed';
+  } else {
+    setMode('Live now', false);
+  }
+}
+function show(ms){
+  var t=Math.floor(ms/1000);
+  $('h').textContent=pad(Math.floor(t/3600));
+  $('m').textContent=pad(Math.floor(t%3600/60));
+  $('s').textContent=pad(t%60);
+}
+$('claim').addEventListener('click', function(){
+  var err=$('err'); err.textContent='';
+  var n=$('name').value.trim();
+  if(!n){err.textContent='Please add your name.';return;}
+  var text='*Find Me Here claim*\nName: '+n+'\nCode word: '+DROP.code+'\nArriving in: '+$('eta').value;
+  var base=WA_NUMBER?('https://wa.me/'+WA_NUMBER):'https://wa.me/';
+  window.open(base+'?text='+encodeURIComponent(text),'_blank','noopener');
+});
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
