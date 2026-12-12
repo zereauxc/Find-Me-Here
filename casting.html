@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Casting Call — Hiram Carey Visuals</title>
+<meta name="claude:search" content="Mobile casting form for models applying to shoots with Hiram Carey Visuals in Nassau, Bahamas. Applicants enter their details, sizes, comfort levels and availability, then send the application to the photographer through WhatsApp. Dark obsidian and gold design. Also known as a model casting call or comp card submission form.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#111111;--card:#1a1a1a;--line:#2e2e2e;--text:#f2efe9;--muted:#a39d92;--gold:#c9a96e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;font-size:15px;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:11px;text-transform:uppercase;font-weight:600}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:40px;line-height:1.05;margin:8px 0 10px}
+.lead{color:var(--muted);margin:0 0 26px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:0 0 26px;border:0}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,label.t{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;color:var(--gold);margin-bottom:10px;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{margin-bottom:12px}
+.f span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+input[type=text],textarea,select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:12px;font:inherit;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:999px;cursor:pointer;font-size:13px;user-select:none}
+.chips input:checked+label{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+.chips input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.other{display:none;margin-top:10px}
+.note{background:var(--card);border-left:2px solid var(--gold);padding:12px 14px;border-radius:0 8px 8px 0;color:var(--muted);font-size:13px;margin-bottom:22px}
+button{width:100%;background:var(--gold);color:#111;border:0;border-radius:8px;padding:16px;font:inherit;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;cursor:pointer}
+button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);margin-top:10px}
+.err{color:#e08a7a;font-size:13px;min-height:18px;margin:0 0 10px}
+#done{display:none;text-align:center;padding-top:30px}
+#done p{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<div id="formView">
+  <div class="eyebrow">Hiram Carey Visuals · Nassau</div>
+  <h1>Casting Call</h1>
+  <p class="lead">Conceptual, cosplay, fashion and body paint shoots. Tell me about yourself and what you&rsquo;re comfortable with. Takes about two minutes.</p>
+  <hr class="rule">
+
+  <fieldset>
+    <legend>About you</legend>
+    <div class="f"><span>Name</span><input type="text" id="name" autocomplete="name"></div>
+    <div class="f"><span>Instagram</span><input type="text" id="ig" placeholder="@handle" autocapitalize="none"></div>
+    <div class="row">
+      <div class="f"><span>Height</span><input type="text" id="height" placeholder="5&rsquo;7&Prime; / 170 cm"></div>
+      <div class="f"><span>Experience</span>
+        <select id="exp"><option>First time</option><option>Some experience</option><option>Experienced</option></select></div>
+    </div>
+    <div class="row">
+      <div class="f"><span>Top / Dress</span><input type="text" id="top"></div>
+      <div class="f"><span>Bottom / Waist</span><input type="text" id="bottom"></div>
+    </div>
+    <div class="f"><span>Shoe size</span><input type="text" id="shoe"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>What I&rsquo;m comfortable with</legend>
+    <div class="chips" id="comfort"></div>
+    <input type="text" class="other" id="otherComfort" placeholder="Tell me what else you&rsquo;re comfortable with">
+  </fieldset>
+
+  <fieldset>
+    <legend>Shoot styles I&rsquo;m into</legend>
+    <div class="chips" id="styles"></div>
+    <input type="text" class="other" id="otherStyles" placeholder="Tell me what other styles you&rsquo;re into">
+  </fieldset>
+
+  <fieldset>
+    <legend>Availability</legend>
+    <div class="chips" id="avail" style="margin-bottom:12px"></div>
+    <div class="f"><span>Anything else (dates, ideas, boundaries)</span><textarea id="notes"></textarea></div>
+  </fieldset>
+
+  <div class="note">Photos: after you tap send, attach 2&ndash;3 recent digitals or headshots in the WhatsApp chat. Natural light, no heavy filters or editing.</div>
+
+  <p class="err" id="err" role="alert"></p>
+  <button type="button" id="send">Send application on WhatsApp</button>
+</div>
+
+<div id="done">
+  <div class="eyebrow">Almost there</div>
+  <h1>One more step</h1>
+  <p>Your application opened in WhatsApp. Hit send, then attach your 2&ndash;3 photos in the chat.</p>
+  <button type="button" class="ghost" id="copy">Copy my application</button>
+  <button type="button" class="ghost" id="back">Edit application</button>
+</div>
+</main>
+
+<script>
+// Hiram: set your WhatsApp number here (country code, digits only), e.g. "12425551234".
+var WA_NUMBER = "";
+
+var GROUPS = {
+  comfort: ["Studio portrait","Fashion / editorial","Swimwear","Cosplay","Body paint / UV glow","Implied / artistic","Other"],
+  styles: ["Conceptual","Golden hour","Neon / UV","Moody / dramatic","Streetwear","Glam","Other"],
+  avail: ["Weekdays","Weekday evenings","Weekends","Flexible"]
+};
+Object.keys(GROUPS).forEach(function(g){
+  var box=document.getElementById(g);
+  GROUPS[g].forEach(function(label,i){
+    var id=g+i;
+    var inp=document.createElement('input');inp.type='checkbox';inp.id=id;inp.value=label;inp.name=g;
+    var lab=document.createElement('label');lab.htmlFor=id;lab.textContent=label;
+    box.appendChild(inp);box.appendChild(lab);
+  });
+});
+function v(id){return document.getElementById(id).value.trim();}
+function picked(g){return Array.prototype.map.call(document.querySelectorAll('input[name='+g+']:checked'),function(e){
+  if(e.value==='Other'){var o=document.getElementById(g==='comfort'?'otherComfort':'otherStyles');var t=o?o.value.trim():'';return t?'Other ('+t+')':'Other';}
+  return e.value;}).join(', ');}
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.value==='Other'&&(t.name==='comfort'||t.name==='styles')){
+    var o=document.getElementById(t.name==='comfort'?'otherComfort':'otherStyles');
+    o.style.display=t.checked?'block':'none';
+    if(t.checked)o.focus();
+  }
+});
+
+var message="";
+function build(){
+  var lines=["*Casting application — Hiram Carey Visuals*","",
+    "Name: "+v('name'),
+    "Instagram: "+(v('ig')||"-"),
+    "Height: "+(v('height')||"-"),
+    "Experience: "+v('exp'),
+    "Sizes: top/dress "+(v('top')||"-")+", bottom "+(v('bottom')||"-")+", shoe "+(v('shoe')||"-"),
+    "Comfortable with: "+(picked('comfort')||"-"),
+    "Styles: "+(picked('styles')||"-"),
+    "Availability: "+(picked('avail')||"-"),
+    "Notes: "+(v('notes')||"-"),"",
+    "Sending 2-3 digitals next."];
+  return lines.join("\n");
+}
+document.getElementById('send').addEventListener('click',function(){
+  var err=document.getElementById('err');err.textContent="";
+  if(!v('name')){err.textContent="Please add your name.";return;}
+  if(!picked('comfort')){err.textContent="Pick at least one thing you\u2019re comfortable with.";return;}
+  message=build();
+  var base=WA_NUMBER?("https://wa.me/"+WA_NUMBER):"https://wa.me/";
+  window.open(base+"?text="+encodeURIComponent(message),"_blank","noopener");
+  document.getElementById('formView').style.display="none";
+  document.getElementById('done').style.display="block";
+  window.scrollTo(0,0);
+});
+document.getElementById('back').addEventListener('click',function(){
+  document.getElementById('done').style.display="none";
+  document.getElementById('formView').style.display="block";
+});
+document.getElementById('copy').addEventListener('click',function(){
+  var b=this;
+  try{navigator.clipboard.writeText(message).then(function(){b.textContent="Copied";},function(){b.textContent="Copy not available";});}
+  catch(e){b.textContent="Copy not available";}
+});
+</script>
+</body>
+</html>
